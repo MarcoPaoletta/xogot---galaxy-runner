@@ -25,3 +25,21 @@ Board near the dock. Three cosmetic upgrades cost 10, 20 and 35 gold. Each hull 
 ## 6. Presentation
 
 The sky and world are visible in the main scene. Mineral surfaces and alien foliage replace green vegetation. Touch controls appear on mobile. F1 adjusts lighting for the current session.
+
+## v1 playtest revisions
+
+The city follows the pilot from behind. Map opens the destination overview. Run walks the current route to Iris, crosses the runway and starts scoring on Luna. A fall or voluntary return puts the pilot back on Luna for the inbound crossing.
+
+The booster store, dressing room and mech bay share a walkable showroom with different lighting and interactive displays. Entering and leaving crossfades the views. A suit or companion preview lasts until the pilot moves away or confirms it. First discoveries pause navigation for a skippable camera sweep and musical cue.
+
+The left frames use the original v1 interface and camera reconstructed in the editor. The right frames show the updated game.
+
+![City camera](evidence/compare-city.jpg)
+
+![Iris bridge](evidence/compare-bridge.jpg)
+
+![Boosters](evidence/compare-shop0.jpg)
+
+![Dressing room](evidence/compare-shop1.jpg)
+
+![Mech bay](evidence/compare-shop2.jpg)

@@ -14,6 +14,8 @@
 [ext_resource type="PackedScene" uid="uid://55punx7a1kin" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Planet_7.gltf" id="10_ya4ey"]
 [ext_resource type="PackedScene" uid="uid://cf0b3smqqv86b" path="res://assets/Ultimate Space Kit - March 2023/Vehicles/GLTF/Spaceship_FinnTheFrog.gltf" id="11_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://snedcfmce5pq" path="res://scenes/DeepSpace.tscn" id="14_a8y0u"]
+[ext_resource type="PackedScene" uid="uid://boco5l4dnowda" path="res://scenes/Skybridge.tscn" id="15_jkv2x"]
+[ext_resource type="PackedScene" uid="uid://bxruhntguvm76" path="res://scenes/Showroom.tscn" id="16_jbj1t"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jkv2x"]
 shader = ExtResource("2_trceg")
@@ -87,7 +89,7 @@ preview_biome = 4
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -105)
 
 [node name="Harbor" parent="." unique_id=1962468399 instance=ExtResource("3_choun")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 55)
 
 [node name="Runner" parent="." unique_id=218717968 instance=ExtResource("4_ya4ey")]
 
@@ -131,3 +133,9 @@ light_color = Color(0.79, 0.32, 0.96, 1)
 light_energy = 0.42
 
 [node name="DeepSpace" parent="." unique_id=603106270 instance=ExtResource("14_a8y0u")]
+
+[node name="Runway" parent="." unique_id=618422763 instance=ExtResource("15_jkv2x")]
+transform = Transform3D(1, 0, 0, 0, 0.9946669, 0.11035953, 0, -0.10313974, 1.0642936, 0, -0.84, 12.5)
+
+[node name="Showroom" parent="." unique_id=1409150744 instance=ExtResource("16_jbj1t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -120, 0)

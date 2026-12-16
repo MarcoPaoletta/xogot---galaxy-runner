@@ -1,34 +1,130 @@
 extends "res://scripts/Panel.gd"
-## Shop artwork comes from the project's supplied design boards.
-const ROOMS = [preload("res://art/bay2.jpg"),preload("res://art/bay4.jpg"),preload("res://art/bay3.jpg")]
-const NOTES = ["Applies to your next run   •   Rescue catches one fall","Choose your suit color","Choose a mech to follow you","Gardens decorate   •   Habitat adds starting gold   •   Observatory opens Aurora"]
-var page := 0
+## Walkable showroom and construction tools.
+const GUIDES=["Double every pickup","Pull nearby coins toward you","Recover from one fall"]
+const COLORS=["ffaf3f","ff7abd","57deff"]
+var page:=0
+var focus:=-1
+var last_preview:=-2
+var target:=Vector2.ZERO
+var walking:=false
+var display: Node3D
+var deck: ShaderMaterial
+var spacing:=3.7
+
+func arrive() -> void:
+	focus=-1
+	last_preview=-2
+	walking=false
+	var hall: Node3D=game.room
+	game.runner.position=hall.position+Vector3(0,0,2.6)
+	game.runner.rotation=Vector3(0,PI,0)
+	game.get_node("Companion").position=game.runner.position+Vector3.RIGHT
+	display=hall.get_node(["Booster","Suit","Mech"][page])
+	for n in ["Booster","Suit","Mech"]: hall.get_node(n).visible=hall.get_node(n)==display
+	spacing=2.35 if page==1 else 3.7
+	deck=hall.get_node("Deck").mesh.surface_get_material(0)
+	deck.set_shader_parameter("spacing",spacing)
+	deck.set_shader_parameter("neon",Color(COLORS[page]))
+	deck.set_shader_parameter("choice",-30.)
+	hall.get_node("Strips").mesh.surface_get_material(0).albedo_color=Color(COLORS[page])
+	for n in ["LeftLamp","RightLamp"]: hall.get_node(n).light_color=Color(COLORS[page]).lightened(.36)
+	for i in display.get_child_count():
+		var model=display.get_child(i)
+		if page==1: model.dye(i)
+		if page==2:
+			var player: AnimationPlayer=model.find_children("*","AnimationPlayer",true,false)[0]
+			player.get_animation("Idle").loop_mode=Animation.LOOP_LINEAR
+			player.play("Idle")
+	frame_room()
+
+func frame_room() -> void:
+	var hall: Vector3=game.room.position
+	var lateral: float=(game.runner.position.x-hall.x)*.21
+	var camera: Camera3D=game.lens
+	camera.fov=51.
+	camera.position=hall+Vector3(lateral,5.85,10.8)*maxf(1.,1.42/game.get_viewport_rect_size())
+	camera.look_at(hall+Vector3(lateral,.89,-.23))
+
+func walk_to(index: int) -> void:
+	target=Vector2(display.get_child(index).position.x,1.55)
+	walking=true
+
+func point(screen: Vector2) -> void:
+	var camera: Camera3D=game.lens
+	var pt: Variant=Plane(Vector3.UP,game.room.position.y).intersects_ray(camera.project_ray_origin(screen),camera.project_ray_normal(screen))
+	if pt!=null:
+		var local: Vector3=game.room.to_local(pt)
+		target=Vector2(local.x,local.z).clamp(Vector2(-5,.88),Vector2(5,3.7))
+		walking=true
+
+func explore(dt: float,axis: float) -> void:
+	var actor=game.runner
+	var p: Vector3=game.room.to_local(actor.position)
+	var here:=Vector2(p.x,p.z)
+	var dy:=float(Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN))-float(Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP))
+	var dir:=Vector2(axis,dy).limit_length()
+	if dir.length_squared()>.01: walking=false
+	if walking:
+		dir=(target-here).normalized()
+		if target.distance_to(here)<.12:
+			dir=Vector2.ZERO
+			walking=false
+	var dest:=(here+dir*dt*5.4).clamp(Vector2(-5,.88),Vector2(5,3.7))
+	actor.position=game.room.to_global(Vector3(dest.x,0,dest.y))
+	var moving:=dest.distance_to(here)>.001
+	actor.animate("Run" if moving else "Idle")
+	actor.rotation.y=lerp_angle(actor.rotation.y,atan2(-dir.x,-dir.y) if moving else PI,dt*12)
+	var next:=-1
+	for i in display.get_child_count():
+		var model: Node3D=display.get_child(i)
+		if absf(dest.x-model.position.x)<spacing*.46 and dest.y<2.06: next=i
+		if page==0:
+			model.rotation.y=sin(t*1.6+i)*.57
+			model.position.y=1.27+.12*sin(t*3+i)+(.45 if next==i else 0.)
+		else: model.rotation.y=(PI if page==1 else 0.)+.25*sin(t+i)
+	if next!=focus:
+		focus=next
+		deck.set_shader_parameter("choice",display.get_child(focus).position.x if focus>=0 else -30.)
+		if focus>=0: game.sound("tap")
+		last_preview=-2
+	if page==1: actor.dye(focus if focus>=0 else game.data.color)
+	if page==2:
+		var desired: int=focus if focus>=0 else game.data.pet
+		if desired!=last_preview:
+			game.get_node("Companion").equip(desired)
+			last_preview=desired
+	if dest.y>3.56 and absf(dest.x)<1.5: game.action("back")
+	else: frame_room()
+
 func _draw() -> void:
 	buttons.clear()
 	if not game.is_node_ready(): return
 	if page==3:
 		builder()
 		return
+	if not display: return
 	var data=game.data
-	var cx := w*.5
-	var cy := h*.5
-	var unit := minf(w/1280.,h/720.)
-	var span := Vector2(1280,720)*unit
-	draw_rect(Rect2(0,0,w,h),Color("110a30e8"))
-	draw_texture_rect(ROOMS[page],Rect2((Vector2(w,h)-span)*.5,span),false)
-	label(["BOOSTERS","DRESSING ROOM","MECH BAY","CITY WORKS"][page],cx,cy-span.y*.39,45,CYAN,true)
-	label("%d GOLD" % data.bank,134,59,28,GOLD)
-	button("back","‹  Back",w-115,58,174)
-	var count: int=data.ITEMS[page].size()
-	for i in count:
-		var x: float = cx+(i-(count-1)*.5)*[278.,215.,278.,276.][page]*unit
-		var y := cy+span.y*.245
-		if page==1: draw_circle(Vector2(x,y-86),21,Color(game.runner.COLORS[i]))
-		label(data.ITEMS[page][i],x,y-39,24,GOLD)
-		button("item"+str(i),data.status(page,i),x,y+23,191,61,true,23)
-	label(NOTES[page],cx,cy+span.y*.43,22)
-	if page==2 and data.pet>=0: button("remove","Unequip",w-140,h-53,203,54)
+	var cx:=w*.5
+	wallet(data.bank)
+	button("back","‹  Leave",w-116,56,174,55)
+	label(["BOOSTERS","DRESSING ROOM","MECH BAY"][page],cx,48,34,Color(COLORS[page]),true)
+	for i in display.get_child_count():
+		var pos: Vector2=game.lens.unproject_position(display.get_child(i).global_position)
+		var loc: Vector2=game.lens.unproject_position(game.room.to_global(Vector3(display.get_child(i).position.x,2.75,-1.45)))
+		var id:="stand"+str(i)
+		buttons[id]=Rect2(loc.x-71,loc.y-22,142,pos.y-loc.y+75)
+		panel(Rect2(loc.x-72,loc.y-20,144,40),Color("110d36df"),GOLD if focus==i or hover==id else Color(COLORS[page]))
+		label(data.ITEMS[page][i],loc.x,loc.y,20)
+	if focus>=0:
+		var status: String=data.status(page,focus)
+		var info: String=GUIDES[focus] if page==0 else ("Suit preview" if page==1 else "Companion preview")
+		label(info,cx-151,h-65,22)
+		button("confirm","E    "+status,cx+151,h-65,240,61,true,23)
+	else:
+		label("Walk up to a display or select one",cx,h-63,23)
+	if page==2 and data.pet>=0 and focus<0: button("remove","Unequip",w-120,h-64,188,54)
 	toast()
+	if game.blend_frame: draw_texture_rect(game.blend_frame,Rect2(0,0,w,h),false,Color(Color.WHITE,smoothstep(0.,.48,game.blend_time)))
 
 const ICONS=[preload("res://art/Plot0.svg"),preload("res://art/Plot1.svg"),preload("res://art/Plot2.svg"),preload("res://art/Plot3.svg")]
 const BENEFIT=["Bloom across the city","Unlock mech pets","+2 gold every run","Open Aurora route"]
@@ -43,10 +139,10 @@ func open_builder() -> void:
 	frame_site()
 
 func frame_site() -> void:
-	var focus: Vector3=game.harbor.get_node("Polar").global_position+Vector3(0,0,1.8)
-	game.lens.position=focus+Vector3(0,15,12)*maxf(1.,1.14/game.get_viewport_rect_size())
+	var center: Vector3=game.harbor.get_node("Polar").global_position+Vector3(0,0,1.8)
+	game.lens.position=center+Vector3(0,15,12)*maxf(1.,1.14/game.get_viewport_rect_size())
 	game.lens.fov=54
-	game.lens.look_at(focus)
+	game.lens.look_at(center)
 
 func close_builder() -> void:
 	if selected>=0:

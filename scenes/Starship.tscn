@@ -1,64 +1,13 @@
 [gd_scene format=3 uid="uid://o2drk28w3rke"]
 
-[ext_resource type="PackedScene" uid="uid://cf0b3smqqv86b" path="res://assets/Ultimate Space Kit - March 2023/Vehicles/GLTF/Spaceship_FinnTheFrog.gltf" id="1_h8ds3"]
 [ext_resource type="Script" uid="uid://5giavrod0abu" path="res://scripts/Starship.gd" id="1_ti1j1"]
-[ext_resource type="PackedScene" uid="uid://c5a6qtm218iwj" path="res://assets/Ultimate Space Kit - March 2023/Vehicles/GLTF/Spaceship_BarbaraTheBee.gltf" id="2_ti1j1"]
-[ext_resource type="PackedScene" uid="uid://8guicpr6nr75" path="res://assets/Ultimate Space Kit - March 2023/Vehicles/GLTF/Spaceship_FernandoTheFlamingo.gltf" id="3_ffyd3"]
-[ext_resource type="PackedScene" uid="uid://5jvx1jecm00h" path="res://assets/Ultimate Space Kit - March 2023/Vehicles/GLTF/Spaceship_RaeTheRedPanda.gltf" id="4_hhyuj"]
-
-[sub_resource type="Gradient" id="Gradient_ti1j1"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_ffyd3"]
-gradient = SubResource("Gradient_ti1j1")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1, 0.5)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hhyuj"]
-transparency = 1
-blend_mode = 1
-shading_mode = 0
-vertex_color_use_as_albedo = true
-albedo_texture = SubResource("GradientTexture2D_ffyd3")
-billboard_mode = 1
-
-[sub_resource type="QuadMesh" id="QuadMesh_2sdw0"]
-material = SubResource("StandardMaterial3D_hhyuj")
-
-[sub_resource type="Gradient" id="Gradient_lnjfy"]
-offsets = PackedFloat32Array(0, 0.29, 0.66, 1)
-colors = PackedColorArray(1, 1, 1, 1, 0.08627451, 0.7411765, 1, 1, 0.08627451, 0.7411765, 1, 0.45, 0.08627451, 0.7411765, 1, 0)
-
-[sub_resource type="Gradient" id="Gradient_cle0y"]
-offsets = PackedFloat32Array(0, 0.29, 0.66, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 0.4862745, 0.078431375, 1, 1, 0.4862745, 0.078431375, 0.45, 1, 0.4862745, 0.078431375, 0)
-
-[sub_resource type="Gradient" id="Gradient_f7jvr"]
-offsets = PackedFloat32Array(0, 0.29, 0.66, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 0.12941177, 0.4745098, 1, 1, 0.12941177, 0.4745098, 0.45, 1, 0.12941177, 0.4745098, 0)
-
-[sub_resource type="Gradient" id="Gradient_qf2gr"]
-offsets = PackedFloat32Array(0, 0.29, 0.66, 1)
-colors = PackedColorArray(1, 1, 1, 1, 0.5137255, 0.25490198, 1, 1, 0.5137255, 0.25490198, 1, 0.45, 0.5137255, 0.25490198, 1, 0)
+[ext_resource type="PackedScene" uid="uid://b0v0bj8s41dtv" path="res://scenes/Skipper.tscn" id="2_ti1j1"]
+[ext_resource type="PackedScene" uid="uid://bjavvbffa7q47" path="res://scenes/Comet.tscn" id="3_ffyd3"]
+[ext_resource type="PackedScene" uid="uid://5xur3qvphcht" path="res://scenes/Kestrel.tscn" id="4_hhyuj"]
+[ext_resource type="PackedScene" uid="uid://6iwih2lxjrvl" path="res://scenes/Eclipse.tscn" id="5_2sdw0"]
 
 [node name="Starship" type="Node3D" unique_id=1835978966]
 script = ExtResource("1_ti1j1")
-
-[node name="Skipper" parent="." unique_id=1572089230 instance=ExtResource("1_h8ds3")]
-transform = Transform3D(-0.41, 0, -3.584334e-08, 0, 0.41, 0, 3.584334e-08, 0, -0.41, 0, 0, 0)
-
-[node name="Comet" parent="." unique_id=1981127124 instance=ExtResource("2_ti1j1")]
-transform = Transform3D(-0.55, 0, -4.8082526e-08, 0, 0.55, 0, 4.8082526e-08, 0, -0.55, 0, 0, 0)
-visible = false
-
-[node name="Kestrel" parent="." unique_id=36341518 instance=ExtResource("3_ffyd3")]
-transform = Transform3D(-0.44, 0, -3.8466023e-08, 0, 0.44, 0, 3.8466023e-08, 0, -0.44, 0, 0, 0)
-visible = false
-
-[node name="Eclipse" parent="." unique_id=1366553495 instance=ExtResource("4_hhyuj")]
-transform = Transform3D(-0.46, 0, -4.0214477e-08, 0, 0.46, 0, 4.0214477e-08, 0, -0.46, 0, 0, 0)
-visible = false
 
 [node name="EngineGlow" type="OmniLight3D" parent="." unique_id=1846938965]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 2.55)
@@ -66,66 +15,13 @@ light_color = Color(0.31, 0.81, 1, 1)
 light_energy = 4.2
 omni_range = 6.0
 
-[node name="SkipperExhaust" type="CPUParticles3D" parent="." unique_id=1280111159]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0.74)
-emitting = false
-amount = 54
-lifetime = 0.39
-local_coords = true
-mesh = SubResource("QuadMesh_2sdw0")
-direction = Vector3(0, 0, 1)
-spread = 7.0
-gravity = Vector3(0, 0, 0)
-initial_velocity_min = 6.0
-initial_velocity_max = 9.0
-scale_amount_min = 0.42
-scale_amount_max = 0.88
-color_ramp = SubResource("Gradient_lnjfy")
+[node name="Skipper" parent="." unique_id=1969948687 instance=ExtResource("2_ti1j1")]
 
-[node name="CometExhaust" type="CPUParticles3D" parent="." unique_id=538669059]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 1.35)
-emitting = false
-amount = 54
-lifetime = 0.39
-local_coords = true
-mesh = SubResource("QuadMesh_2sdw0")
-direction = Vector3(0, 0, 1)
-spread = 7.0
-gravity = Vector3(0, 0, 0)
-initial_velocity_min = 6.0
-initial_velocity_max = 9.0
-scale_amount_min = 0.42
-scale_amount_max = 0.88
-color_ramp = SubResource("Gradient_cle0y")
+[node name="Comet" parent="." unique_id=1120890218 instance=ExtResource("3_ffyd3")]
+visible = false
 
-[node name="KestrelExhaust" type="CPUParticles3D" parent="." unique_id=312378176]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.14)
-emitting = false
-amount = 54
-lifetime = 0.39
-local_coords = true
-mesh = SubResource("QuadMesh_2sdw0")
-direction = Vector3(0, 0, 1)
-spread = 7.0
-gravity = Vector3(0, 0, 0)
-initial_velocity_min = 6.0
-initial_velocity_max = 9.0
-scale_amount_min = 0.42
-scale_amount_max = 0.88
-color_ramp = SubResource("Gradient_f7jvr")
+[node name="Kestrel" parent="." unique_id=73070932 instance=ExtResource("4_hhyuj")]
+visible = false
 
-[node name="EclipseExhaust" type="CPUParticles3D" parent="." unique_id=1282438656]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 1.52)
-emitting = false
-amount = 54
-lifetime = 0.39
-local_coords = true
-mesh = SubResource("QuadMesh_2sdw0")
-direction = Vector3(0, 0, 1)
-spread = 7.0
-gravity = Vector3(0, 0, 0)
-initial_velocity_min = 6.0
-initial_velocity_max = 9.0
-scale_amount_min = 0.42
-scale_amount_max = 0.88
-color_ramp = SubResource("Gradient_qf2gr")
+[node name="Eclipse" parent="." unique_id=892095847 instance=ExtResource("5_2sdw0")]
+visible = false

@@ -47,12 +47,13 @@ transform = Transform3D(-0.26499993, 0, -0.45899346, 0, 0.53, 0, 0.45899346, 0, 
 
 [node name="Orchard7" parent="." unique_id=2130170235 instance=ExtResource("4_08s32")]
 transform = Transform3D(0.1122809, 0, -0.6367767, 0, 0.6466, 0, 0.6367767, 0, 0.1122809, -3.883784, -0.06, -3.883784)
+visible = false
 
 [node name="Orchard8" parent="." unique_id=2079691244 instance=ExtResource("3_w5pwj")]
-transform = Transform3D(0.58464503, 0, -0.4905756, 0, 0.7632, 0, 0.4905756, 0, 0.58464503, -1.4215636, -0.06, -5.3053474)
+transform = Transform3D(0.58464503, 0, -0.4905756, 0, 0.7632, 0, 0.4905756, 0, 0.58464503, -2.75, -0.06, -5.06)
 
 [node name="Orchard9" parent="." unique_id=1161649963 instance=ExtResource("4_08s32")]
-transform = Transform3D(0.53, 0, 9.266814e-08, 0, 0.53, 0, -9.266814e-08, 0, 0.53, 1.4215636, -0.06, -5.3053474)
+transform = Transform3D(0.53, 0, 9.266814e-08, 0, 0.53, 0, -9.266814e-08, 0, 0.53, 2.78, -0.06, -5.06)
 
 [node name="Orchard10" parent="." unique_id=1536194070 instance=ExtResource("3_w5pwj")]
 transform = Transform3D(0.49532434, 0, 0.4156265, 0, 0.6466, 0, -0.4156265, 0, 0.49532434, 3.883784, -0.06, -3.883784)

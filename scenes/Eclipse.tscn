@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://6iwih2lxjrvl"]
+
+[ext_resource type="PackedScene" uid="uid://5jvx1jecm00h" path="res://assets/Ultimate Space Kit - March 2023/Vehicles/GLTF/Spaceship_RaeTheRedPanda.gltf" id="1_2fcmg"]
+
+[sub_resource type="Gradient" id="Gradient_ti1j1"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ffyd3"]
+gradient = SubResource("Gradient_ti1j1")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hhyuj"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_ffyd3")
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_2sdw0"]
+material = SubResource("StandardMaterial3D_hhyuj")
+
+[sub_resource type="Gradient" id="Gradient_qf2gr"]
+offsets = PackedFloat32Array(0, 0.29, 0.66, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.5137255, 0.25490198, 1, 1, 0.5137255, 0.25490198, 1, 0.45, 0.5137255, 0.25490198, 1, 0)
+
+[node name="Eclipse" type="Node3D" unique_id=892095847]
+
+[node name="Hull" parent="." unique_id=1366553495 instance=ExtResource("1_2fcmg")]
+transform = Transform3D(-0.46, 0, -4.0214477e-08, 0, 0.46, 0, 4.0214477e-08, 0, -0.46, 0, 0, 0)
+
+[node name="Exhaust" type="CPUParticles3D" parent="." unique_id=588969546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 1.52)
+amount = 54
+lifetime = 0.39
+preprocess = 0.4
+local_coords = true
+mesh = SubResource("QuadMesh_2sdw0")
+direction = Vector3(0, 0, 1)
+spread = 7.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 6.0
+initial_velocity_max = 9.0
+scale_amount_min = 0.42
+scale_amount_max = 0.88
+color_ramp = SubResource("Gradient_qf2gr")

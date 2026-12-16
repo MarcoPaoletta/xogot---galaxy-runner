@@ -7,4 +7,4 @@
 | Lilita One | Lilita One authors | [SIL Open Font License](assets/fonts/OFL.txt) |
 | Code, shaders, synthesized music and sound, UI icons | Letta Corporation | MIT |
 
-The design PDF and shop illustrations are supplied project material. The Web runtime uses [Godot Engine](https://godotengine.org/license/) via Xogot.
+The design PDF is supplied project material. The comparison screenshots preserve the earlier design-board illustrations. The Web runtime uses [Godot Engine](https://godotengine.org/license/) via Xogot.

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://difv57tnx37fn"
-path="res://.godot/imported/bay4.jpg-877620c597b3fa63f144a6b1bd6c3c21.ctex"
+uid="uid://cvma04ea2pprx"
+path="res://.godot/imported/T_Trim_03_BaseColor.png-717dd6292407b18e9b21e66b20621616.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/bay4.jpg"
-dest_files=["res://.godot/imported/bay4.jpg-877620c597b3fa63f144a6b1bd6c3c21.ctex"]
+source_file="res://assets/Sci-Fi Essentials Kit[Standard]/glTF/T_Trim_03_BaseColor.png"
+dest_files=["res://.godot/imported/T_Trim_03_BaseColor.png-717dd6292407b18e9b21e66b20621616.ctex"]
 
 [params]
 
@@ -24,7 +24,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5
@@ -39,5 +39,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
-detect_3d/compress_to=1
+process/size_limit=512
+detect_3d/compress_to=0

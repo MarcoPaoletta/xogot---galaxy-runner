@@ -20,6 +20,11 @@ var target := -1
 var camera: Camera3D
 var world
 var active := false
+var reveal := -1
+var reveal_time:=0.
+var entry: Transform3D
+var entry_fov:=63.
+const DURATION:=3.65
 
 func _ready() -> void:
 	dock=transform
@@ -28,7 +33,7 @@ func _ready() -> void:
 	sites=world.get_node("DeepSpace").get_children()
 
 func select(level: int) -> void:
-	for i in 4: get_child(i).visible=i==level
+	for i in 4: get_node(HULLS[i]).visible=i==level
 	thrust(false)
 
 func launch() -> void:
@@ -50,6 +55,7 @@ func launch() -> void:
 
 func return_to_port() -> void:
 	Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
+	reveal=-1
 	world.mode="dock"
 	thrust(false)
 	world.held.clear()
@@ -63,6 +69,12 @@ func look(change: Vector2) -> void:
 	pitch=clampf(pitch-change.y*sensitivity,-1.31,1.31)
 
 func controls(e: InputEvent) -> void:
+	if reveal>=0:
+		if e is InputEventKey and e.pressed and e.keycode==KEY_E:
+			return_to_port()
+		elif (e is InputEventKey and e.pressed and e.keycode in [KEY_SPACE,KEY_ESCAPE]) or ((e is InputEventScreenTouch or e is InputEventMouseButton) and e.pressed):
+			reveal_time=maxf(reveal_time,DURATION-.38)
+		return
 	if e is InputEventKey and e.pressed and not e.echo:
 		if e.keycode==KEY_E: return_to_port()
 		elif e.keycode==KEY_ESCAPE: Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
@@ -79,6 +91,9 @@ func controls(e: InputEvent) -> void:
 		elif e is InputEventMouseButton: Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 
 func fly(dt: float) -> void:
+	if reveal>=0:
+		pan(dt)
+		return
 	progress+=dt
 	if world.mode=="dock":
 		var dock_t:=smoothstep(0.,1.,progress)
@@ -116,6 +131,7 @@ func fly(dt: float) -> void:
 		for center in get_parent().centers:
 			avoid(get_parent().position+Vector3(center.x,-4,center.y),13.)
 		scan()
+		if reveal>=0: return
 	rotation=Vector3(pitch,yaw,roll)
 	var rig:=Basis.from_euler(Vector3(pitch,yaw,0))
 	var focus:=global_position+rig*Vector3(0,.45,-3.8)
@@ -138,17 +154,43 @@ func scan() -> void:
 		var body: Node3D=sites[i]
 		var dist: float=global_position.distance_to(body.global_position)-RADII[i]
 		avoid(body.global_position,RADII[i]+2.8)
-		if dist<21. and not seen.has(i):
+		if dist<21. and not seen.has(i) and reveal<0:
 			seen[i]=true
-			world.say("Discovered  •  "+str(body.name))
-			world.sound("buy")
+			reveal=i
+			reveal_time=0.
+			entry=camera.global_transform
+			entry_fov=camera.fov
+			world.held.clear()
+			velocity=Vector3.ZERO
+			thrust(false)
+			world.sound("discovery")
 		if not seen.has(i) and dist<best:
 			best=dist
 			target=i
 
 func thrust(on: bool) -> void:
 	for i in 4:
-		var jet: CPUParticles3D=get_node(str(get_child(i).name)+"Exhaust")
-		jet.emitting=on and get_child(i).visible
-		if get_child(i).visible: $EngineGlow.light_color=jet.color_ramp.colors[1]
+		var jet: CPUParticles3D=get_node(HULLS[i]+"/Exhaust")
+		jet.visible=on or jet.emitting
+		jet.emitting=on and get_node(HULLS[i]).visible
+		if get_node(HULLS[i]).visible: $EngineGlow.light_color=jet.color_ramp.colors[1]
 	$EngineGlow.light_energy=5. if on else .55
+
+
+func pan(dt: float) -> void:
+	reveal_time+=dt
+	var u:=minf(reveal_time/DURATION,1.)
+	var weight:=smoothstep(0.,.22,u)*(1.-smoothstep(.75,1.,u))
+	var center: Vector3=sites[reveal].global_position
+	var radial:=global_position-center
+	var up:=Vector3.UP if absf(radial.normalized().y)<.95 else Vector3.FORWARD
+	var side:=up.cross(radial).normalized()
+	var above:=radial.normalized().cross(side)
+	var angle:=lerpf(-.53,.35,u)
+	var axis:=radial.normalized()*cos(angle)+side*sin(angle)
+	var distance:=maxf(radial.length()+14.,RADII[reveal]*3.36)
+	var eye:=center+axis*distance+above*(6.+sin(u*PI)*4.)
+	var shot:=Transform3D(Basis.IDENTITY,eye).looking_at(center-above*2.,above)
+	camera.global_transform=entry.interpolate_with(shot,weight)
+	camera.fov=lerpf(entry_fov,52.+u*4.,weight)
+	if u>=1.: reveal=-1

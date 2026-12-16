@@ -46,12 +46,16 @@ func _draw() -> void:
 			if track.stage<2 and not game.touch_controls: label("A / D   Steer      SPACE   Jump",cx,h-55,21)
 		"city":
 			var harbor=game.harbor
-			label(["SOL","IRIS","POLAR","HOME CITY"][harbor.district] if harbor.district>=0 else "SKYBRIDGE",cx,49,37,CYAN,true)
-			wallet(data.bank)
-			button("menu","Menu",w-106,51,152,54)
-			var titles := ["Boosters","Dressing room","Mech bay" if data.built&2 else "Build mech bay","Plaza","Ship dock"]
-			for i in 5:
-				button("go"+str(i),titles[i],cx+(i-2)*210,116,197,48,game.visit==i,21)
+			if game.map_open:
+				var titles:=["Boosters","Dressing room","Mech bay" if data.built&2 else "Build mech bay","Plaza","Ship dock"]
+				for i in 5:
+					var pos: Vector2=game.lens.unproject_position(game.harbor.to_global(Vector3(harbor.centers[i].x,0,harbor.centers[i].y) if i<4 else Vector3(5.6,0,4.55)))
+					button("go"+str(i),titles[i],pos.x+(125 if i==4 else 0),pos.y-54 if i!=4 else pos.y+30,181,48,false,21)
+				button("map","Close",cx,h-64,210)
+				button("menu","Menu",w-122,h-64,185)
+				wallet(data.bank)
+				return
+			button("map","Map",103,h-139,140,51,false,22)
 			button("build","BUILD",135,h-65,204,64,true,29)
 			button("play","RUN  »",w-152,h-65,228,67,true,30)
 			if harbor.at_dock:
@@ -61,12 +65,15 @@ func _draw() -> void:
 				if level<3: button("upgrade",txt,cx+137,h-68,323,64,false,23)
 				else: label(txt,cx+126,h-68,26,GOLD)
 				label("%s    /    LV %d" % [game.ship.HULLS[level],level+1],cx,h-133,26,CYAN)
-			elif harbor.near>=0: button("enter","E    Enter shop",cx,h-70,245,62,true)
-			else: label("WASD to walk   •   Tap a destination",cx,h-64,22)
+			elif harbor.near>=0: button("enter","E    "+["Boosters","Dressing room","Mech bay" if data.built&2 else "Build mech bay"][harbor.near],cx,h-70,292,62,true)
+
 			if data.built&8 and not harbor.at_dock: button("route","Route   /   "+("Aurora" if data.route else "Classic"),cx,h-139,276,48,false,20)
-			if game.result_time>0 and not harbor.at_dock: label("+%d gold    •    %d m    •    %d landings" % [track.coins,track.distance,track.stage],cx,h*.69,28,GOLD)
+			if game.result_time>0 and not harbor.at_dock: label(game.summary,cx,h*.69,28,GOLD)
 		"flight":
 			var ship=game.ship
+			if ship.reveal>=0:
+				discovery(ship)
+				return
 			label("%s    /    LV %d" % [ship.HULLS[data.level],data.level+1],170,52,26,CYAN,true)
 			label("%d / %d   DISCOVERED" % [ship.seen.size(),ship.sites.size()],cx,51,24,GOLD)
 			button("dock","E   Dock",w-128,55,195,57)
@@ -95,7 +102,9 @@ func _draw() -> void:
 			button("resume","Resume",cx,cy-30,316,73,true,32)
 			button("audio","Sound  "+("on" if data.sound else "off"),cx,cy+65,270)
 			button("bank","Return to city",cx,cy+145,270)
-	if game.mode!="shop": toast()
+	if game.mode!="shop":
+		toast()
+		if game.blend_frame: draw_texture_rect(game.blend_frame,Rect2(0,0,w,h),false,Color(Color.WHITE,smoothstep(0.,.48,game.blend_time)))
 	if game.debug_open:
 		lighting()
 	if game.fade>0: draw_rect(Rect2(0,0,w,h),Color(.035,.018,.13,game.fade))
@@ -157,3 +166,28 @@ func lighting() -> void:
 		button("fund","+100 gold",111,595,138,46,true,19)
 		button("wealth","+1000 gold",266,595,149,46,true,19)
 		button("restart","Start over",189,648,205,39,false,18)
+
+func discovery(ship) -> void:
+	var u: float=ship.reveal_time/ship.DURATION
+	var f:=smoothstep(0.,.15,u)*(1.-smoothstep(.78,1.,u))
+	var band:=h*.088*f
+	draw_rect(Rect2(0,0,w,band),Color("07061a"))
+	draw_rect(Rect2(0,h-band,w,band),Color("07061a"))
+	var pulse:=smoothstep(.1,.18,u)*(1.-smoothstep(.18,.33,u))
+	draw_rect(Rect2(0,0,w,h),Color(.7,.9,1.,.22*pulse))
+	if f<.18: return
+	var center:=Vector2(w*.5,h*.76+45.*(1.-f))
+	var span:=smoothstep(.1,.33,u)*255.
+	var kind: String="PLANET" if ship.reveal<9 else ("BLACK HOLE" if ship.reveal==9 else "STAR")
+	draw_set_transform(center,0,Vector2.ONE*f)
+	for signum in [-1,1]:
+		draw_line(Vector2(153*signum,0),Vector2((153+span*.48)*signum,0),GOLD,2,true)
+		for i in 8:
+			var start:=Vector2((160+13*i)*signum,0)
+			var end:=start+Vector2(signum*18,-28-i*5)*pulse
+			draw_circle(end,1.6+2*pulse,Color(GOLD,pulse))
+	label(kind+"   DISCOVERED",0,0,24,GOLD)
+	label(str(ship.sites[ship.reveal].name).to_upper(),0,52,60,LIGHT,true)
+	draw_set_transform(Vector2.ZERO)
+	label("%02d    /    %02d" % [ship.seen.size(),ship.sites.size()],w*.5,band*.52,21,CYAN)
+	label("Tap to skip" if game.touch_controls else "SPACE   Skip",w*.5,h-band*.52,19,LIGHT)
