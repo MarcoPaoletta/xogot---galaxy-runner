@@ -1,0 +1,10 @@
+# Godot 4+ specific ignores
+.godot
+/android/
+# Private game-dev authoring skill, local only (Marco, 2026-10-07)
+/skills/game-dev/
+/skills/godot-game-dev/
+/skills/README.md
+
+.DS_Store
+/skills/

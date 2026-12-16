@@ -1,0 +1,15 @@
+Galaxy Runner - Asset Manifest
+
+Source: Quaternius (quaternius.com)
+
+Player
+- Animated Alien Pack: player character.
+
+Pets
+- Animated Mech Pack: use the mechs as pets, scaled down.
+
+Planets and environments
+- Ultimate Space Kit
+- Stylized Nature MegaKit: modify the nature assets to fit space (e.g. green trees).
+- Sci-Fi Essentials Kit
+
