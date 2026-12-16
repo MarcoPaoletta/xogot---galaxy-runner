@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://out78ecwjtew"]
+
+[ext_resource type="Script" uid="uid://b18tk05bpfigp" path="res://scripts/Burst.gd" id="1_2yuqg"]
+
+[node name="Burst" type="Node2D" unique_id=869895874]
+script = ExtResource("1_2yuqg")

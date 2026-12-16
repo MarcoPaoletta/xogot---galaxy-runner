@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b20a7iqpkvtjw"]
+
+[ext_resource type="PackedScene" uid="uid://x657ddto27qr" path="res://assets/Alien Animated - April 2019/FBX/Alien_Helmet.fbx" id="1_5m7ui"]
+[ext_resource type="Script" uid="uid://b77xvojf2gh6i" path="res://scripts/Runner.gd" id="1_fr80r"]
+
+[node name="Runner" type="Node3D" unique_id=218717968]
+script = ExtResource("1_fr80r")
+
+[node name="Pilot" parent="." unique_id=542927364 instance=ExtResource("1_5m7ui")]
+transform = Transform3D(-0.64, 0, -5.5950576e-08, 0, 0.64, 0, 5.5950576e-08, 0, -0.64, 0, 0, 0)

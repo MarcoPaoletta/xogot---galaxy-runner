@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c55sbvieixx7y"]
+
+[ext_resource type="Script" uid="uid://cet2enruggdb4" path="res://scripts/Cosmos.gd" id="1_wnyow"]
+
+[node name="Cosmos" type="Node2D" unique_id=385559242]
+script = ExtResource("1_wnyow")

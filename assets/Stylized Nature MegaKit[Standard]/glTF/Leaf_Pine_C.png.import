@@ -3,21 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dnj46myaydgp"
-path.s3tc="res://.godot/imported/Leaf_Pine_C.png-a9976550b833393721b1eec3bb22400f.s3tc.ctex"
+path="res://.godot/imported/Leaf_Pine_C.png-a9976550b833393721b1eec3bb22400f.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 generator_parameters={}
 
 [deps]
 
 source_file="res://assets/Stylized Nature MegaKit[Standard]/glTF/Leaf_Pine_C.png"
-dest_files=["res://.godot/imported/Leaf_Pine_C.png-a9976550b833393721b1eec3bb22400f.s3tc.ctex"]
+dest_files=["res://.godot/imported/Leaf_Pine_C.png-a9976550b833393721b1eec3bb22400f.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -41,5 +40,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=512
 detect_3d/compress_to=0

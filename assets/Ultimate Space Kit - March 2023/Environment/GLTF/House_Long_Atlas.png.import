@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bm8ahwj5blc2n"
-path="res://.godot/imported/House_Long_Atlas.png-e87e882533386b463881e5b78b4d4e48.ctex"
+path.s3tc="res://.godot/imported/House_Long_Atlas.png-e87e882533386b463881e5b78b4d4e48.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "1cfc444ee714b78217d265eb2bf56a2e"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/House_Long_Atlas.png"
-dest_files=["res://.godot/imported/House_Long_Atlas.png-e87e882533386b463881e5b78b4d4e48.ctex"]
+dest_files=["res://.godot/imported/House_Long_Atlas.png-e87e882533386b463881e5b78b4d4e48.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -43,4 +44,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

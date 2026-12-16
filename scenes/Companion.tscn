@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dwlgtnlecbsmd"]
+
+[ext_resource type="PackedScene" uid="uid://bqyy22d8dsg5c" path="res://assets/Animated Mech Pack - March 2021/Flat Colors/glTF/George.gltf" id="1_b6br5"]
+[ext_resource type="Script" uid="uid://bj80q5lba0uqt" path="res://scripts/Companion.gd" id="1_mshss"]
+[ext_resource type="PackedScene" uid="uid://c3xr3nv3oat16" path="res://assets/Animated Mech Pack - March 2021/Flat Colors/glTF/Stan.gltf" id="2_mshss"]
+[ext_resource type="PackedScene" uid="uid://75ulsxmt62rh" path="res://assets/Animated Mech Pack - March 2021/Flat Colors/glTF/Leela.gltf" id="3_e45mx"]
+
+[node name="Companion" type="Node3D" unique_id=595100813]
+script = ExtResource("1_mshss")
+
+[node name="George" parent="." unique_id=73718190 instance=ExtResource("1_b6br5")]
+transform = Transform3D(0.135, 0, 0, 0, 0.135, 0, 0, 0, 0.135, 0, 0, 0)
+
+[node name="Stan" parent="." unique_id=1925841081 instance=ExtResource("2_mshss")]
+transform = Transform3D(0.14, 0, 0, 0, 0.14, 0, 0, 0, 0.14, 0, 0, 0)
+visible = false
+
+[node name="Leela" parent="." unique_id=1645099457 instance=ExtResource("3_e45mx")]
+transform = Transform3D(0.166, 0, 0, 0, 0.166, 0, 0, 0, 0.166, 0, 0, 0)
+visible = false
