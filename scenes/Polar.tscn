@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://bkoxryfvat7he"]
+
+[ext_resource type="PackedScene" uid="uid://ciwxr0kfog0d0" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Planet_1.gltf" id="1_0ersa"]
+[ext_resource type="Shader" uid="uid://b26gfthgr5c5k" path="res://art/district.gdshader" id="2_kce0n"]
+[ext_resource type="PackedScene" uid="uid://d3bti0a3tpb46" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Tree_Light_2.gltf" id="3_koih2"]
+[ext_resource type="PackedScene" uid="uid://3ukhidwt7l24" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Bush_1.gltf" id="4_mtdw1"]
+[ext_resource type="PackedScene" uid="uid://u523ssfwfein" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Rock_Large_2.gltf" id="5_s72w3"]
+[ext_resource type="PackedScene" uid="uid://bnucur4r58a6v" path="res://assets/Ultimate Space Kit - March 2023/Vehicles/GLTF/Rover_Round.gltf" id="6_vka3f"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pfnr8"]
+render_priority = 0
+shader = ExtResource("2_kce0n")
+shader_parameter/tint = Color(0.23529412, 0.79607844, 0.9098039, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ersa"]
+albedo_color = Color(0.3254902, 0.43529412, 0.91764706, 1)
+
+[node name="Polar" type="Node3D" unique_id=2116405075]
+
+[node name="Globe" parent="." unique_id=1192423055 instance=ExtResource("1_0ersa")]
+transform = Transform3D(0.91, 0, 0, 0, 0.91, 0, 0, 0, 0.91, 0, 0, 0)
+
+[node name="Planet_1" parent="Globe" index="0" unique_id=188653723]
+material_override = SubResource("ShaderMaterial_pfnr8")
+extra_cull_margin = 14.0
+
+[node name="Orchard0" parent="." unique_id=740786242 instance=ExtResource("3_koih2")]
+transform = Transform3D(0.93, 0, 0, 0, 0.93, 0, 0, 0, 0.93, 7.4274864, -0.06, 1.9901891)
+
+[node name="Orchard1" parent="." unique_id=1651682543 instance=ExtResource("4_mtdw1")]
+transform = Transform3D(0.86915404, 0, 0.7293068, 0, 1.1346, 0, -0.7293068, 0, 0.86915404, 5.437298, -0.06, 5.437298)
+
+[node name="Bush_1" parent="Orchard1" index="0" unique_id=903248002]
+material_override = SubResource("StandardMaterial3D_0ersa")
+
+[node name="Orchard2" parent="." unique_id=90718189 instance=ExtResource("3_koih2")]
+transform = Transform3D(0.2325497, 0, 1.3188546, 0, 1.3392, 0, -1.3188546, 0, 0.2325497, 1.9901891, -0.06, 7.4274864)
+
+[node name="Orchard3" parent="." unique_id=336124822 instance=ExtResource("4_mtdw1")]
+transform = Transform3D(-0.46500006, 0, 0.8054036, 0, 0.93, 0, -0.8054036, 0, -0.46500006, -1.9901891, -0.06, 7.4274864)
+
+[node name="Bush_1" parent="Orchard3" index="0" unique_id=903248002]
+material_override = SubResource("StandardMaterial3D_0ersa")
+
+[node name="Orchard4" parent="." unique_id=314847496 instance=ExtResource("3_koih2")]
+transform = Transform3D(-1.0661753, 0, 0.38805616, 0, 1.1346, 0, -0.38805616, 0, -1.0661753, -5.437298, -0.06, 5.437298)
+
+[node name="Orchard5" parent="." unique_id=1689414331 instance=ExtResource("4_mtdw1")]
+transform = Transform3D(-1.2584363, 0, -0.45803338, 0, 1.3392, 0, 0.45803338, 0, -1.2584363, -7.4274864, -0.06, 1.9901891)
+
+[node name="Bush_1" parent="Orchard5" index="0" unique_id=903248002]
+material_override = SubResource("StandardMaterial3D_0ersa")
+
+[node name="Orchard6" parent="." unique_id=1461669118 instance=ExtResource("3_koih2")]
+transform = Transform3D(-0.4649999, 0, -0.80540365, 0, 0.93, 0, 0.80540365, 0, -0.4649999, -7.4274864, -0.06, -1.9901891)
+
+[node name="Orchard7" parent="." unique_id=1186069905 instance=ExtResource("4_mtdw1")]
+transform = Transform3D(0.1970212, 0, -1.1173629, 0, 1.1346, 0, 1.1173629, 0, 0.1970212, -5.437298, -0.06, -5.437298)
+
+[node name="Bush_1" parent="Orchard7" index="0" unique_id=903248002]
+material_override = SubResource("StandardMaterial3D_0ersa")
+
+[node name="Orchard8" parent="." unique_id=180223405 instance=ExtResource("3_koih2")]
+transform = Transform3D(1.0258865, 0, -0.86082137, 0, 1.3392, 0, 0.86082137, 0, 1.0258865, -1.9901891, -0.06, -7.4274864)
+
+[node name="Orchard9" parent="." unique_id=2105952142 instance=ExtResource("4_mtdw1")]
+transform = Transform3D(0.93, 0, 1.6260637e-07, 0, 0.93, 0, -1.6260637e-07, 0, 0.93, 1.9901891, -0.06, -7.4274864)
+
+[node name="Bush_1" parent="Orchard9" index="0" unique_id=903248002]
+material_override = SubResource("StandardMaterial3D_0ersa")
+
+[node name="Orchard10" parent="." unique_id=1753829031 instance=ExtResource("3_koih2")]
+transform = Transform3D(0.86915404, 0, 0.7293069, 0, 1.1346, 0, -0.7293069, 0, 0.86915404, 5.437298, -0.06, -5.437298)
+
+[node name="Orchard11" parent="." unique_id=712162394 instance=ExtResource("4_mtdw1")]
+transform = Transform3D(0.23254979, 0, 1.3188546, 0, 1.3392, 0, -1.3188546, 0, 0.23254979, 7.4274864, -0.06, -1.9901891)
+
+[node name="Bush_1" parent="Orchard11" index="0" unique_id=903248002]
+material_override = SubResource("StandardMaterial3D_0ersa")
+
+[node name="Cliff0" parent="." unique_id=1852485252 instance=ExtResource("5_s72w3")]
+transform = Transform3D(0.41, 0, 0, 0, 0.41, 0, 0, 0, 0.41, 8.82942, -3.8, 1.789812)
+
+[node name="Cliff1" parent="." unique_id=1115077151 instance=ExtResource("5_s72w3")]
+transform = Transform3D(0.23516634, 0, 0.33585235, 0, 0.41, 0, -0.33585235, 0, 0.23516634, 1.0262284, -3.8, 8.950359)
+
+[node name="Cliff2" parent="." unique_id=1595268315 instance=ExtResource("5_s72w3")]
+transform = Transform3D(-0.14022826, 0, 0.38527396, 0, 0.41, 0, -0.38527396, 0, -0.14022826, -8.195176, -3.8, 3.7418144)
+
+[node name="Cliff3" parent="." unique_id=913826169 instance=ExtResource("5_s72w3")]
+transform = Transform3D(-0.3960296, 0, 0.10611584, 0, 0.41, 0, -0.10611584, 0, -0.3960296, -6.0911255, -3.8, -6.637791)
+
+[node name="Cliff4" parent="." unique_id=1661968803 instance=ExtResource("5_s72w3")]
+transform = Transform3D(-0.31407824, 0, -0.2635429, 0, 0.41, 0, 0.2635429, 0, -0.31407824, 4.430653, -3.8, -7.844195)
+
+[node name="Landmark" parent="." unique_id=1172224927 instance=ExtResource("6_vka3f")]
+transform = Transform3D(0.68416005, 0, -0.395, 0, 0.79, 0, 0.395, 0, 0.68416005, 4.277, 0, -3.64)
+
+[editable path="Globe"]
+[editable path="Orchard1"]
+[editable path="Orchard3"]
+[editable path="Orchard5"]
+[editable path="Orchard7"]
+[editable path="Orchard9"]
+[editable path="Orchard11"]

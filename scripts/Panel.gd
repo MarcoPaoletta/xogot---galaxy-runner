@@ -15,10 +15,10 @@ var box := StyleBoxFlat.new()
 @onready var game = get_parent().get_parent()
 
 func _ready() -> void:
-	face.base_font=ThemeDB.fallback_font
-	face.variation_embolden=.58
-	heavy.base_font=ThemeDB.fallback_font
-	heavy.variation_embolden=1.65
+	face.base_font=preload("res://assets/fonts/LilitaOne-Regular.ttf")
+	face.variation_embolden=.08
+	heavy.base_font=preload("res://assets/fonts/LilitaOne-Regular.ttf")
+	heavy.variation_embolden=.4
 	heavy.variation_transform=Transform2D(Vector2.RIGHT,Vector2(-.21,1),Vector2.ZERO)
 	box.set_corner_radius_all(26)
 	box.set_border_width_all(2)
@@ -37,9 +37,9 @@ func hit(p: Vector2) -> String:
 
 func label(s: String, x: float, y: float, sz: int=24, color: Color=LIGHT, title: bool=false) -> void:
 	var f := heavy if title else face
-	var pos := Vector2(round(x-f.get_string_size(s,0,-1,sz).x*.5),round(y+sz*.34))
-	draw_string_outline(f,pos,s,0,-1,sz,9 if title else 4,INK)
-	draw_string(f,pos,s,0,-1,sz,color)
+	var pos := Vector2(round(x-f.get_string_size(s,HORIZONTAL_ALIGNMENT_LEFT,-1,sz).x*.5),round(y+sz*.34))
+	draw_string_outline(f,pos,s,HORIZONTAL_ALIGNMENT_LEFT,-1,sz,9 if title else 4,INK)
+	draw_string(f,pos,s,HORIZONTAL_ALIGNMENT_LEFT,-1,sz,color)
 
 func panel(rect: Rect2, color: Color, border: Color) -> void:
 	box.bg_color=color
@@ -58,3 +58,9 @@ func button(id: String, s: String, x: float, y: float, width: float, height: flo
 func toast() -> void:
 	if game.notice_time>0:
 		label(game.notice,w*.5,h*.21,31,GOLD)
+
+const COIN=preload("res://art/Stargold.svg")
+func wallet(amount: int) -> void:
+	panel(Rect2(45,28,166,50),Color("151333ed"),Color("bba1ff"))
+	draw_texture_rect(COIN,Rect2(6,8,88,88),false)
+	label(str(amount),137,52,28,GOLD)

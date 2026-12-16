@@ -2,31 +2,38 @@ extends RefCounted
 ## One local save. Resource purchases commit immediately, including queued boosts.
 const FILE := "user://galaxy_runner.cfg"
 const PRICES := [[5,6,9],[0,0,0,0,0],[10,14,18],[6,12,20,28]]
-const ITEMS := [["Double gold","Magnet","Rescue"],["Pearl","Aqua","Coral","Iris","Lime"],["George","Stan","Leela"],["Gardens","Mech bay","Starship","Observatory"]]
+const ITEMS := [["Double gold","Magnet","Rescue"],["Pearl","Aqua","Coral","Iris","Lime"],["George","Stan","Leela"],["Gardens","Mech bay","Habitat","Observatory"]]
 var bank := 0
 var best := 0
+var level := 0
 var color := 0
 var pet := -1
 var owned := 0
 var built := 0
+var plots := [0,1,2,3]
 var boost := 0
-var sound := true
+var sound := false
 var route := false
 var saved := true
+var persist := OS.has_feature("web")
 
 func _init() -> void:
 	var cfg := ConfigFile.new()
-	if cfg.load(FILE)!=OK: return
-	for key in ["bank","best","color","pet","owned","built","boost","sound","route"]:
+	if not persist or cfg.load(FILE)!=OK: return
+	for key in ["bank","level","best","color","pet","owned","built","plots","boost","sound","route"]:
 		var value: Variant = cfg.get_value("pilot",key,get(key))
 		if typeof(value)==typeof(get(key)): set(key,value)
+	if plots.size()!=4 or plots.any(func(p): return typeof(p)!=TYPE_INT or p<0 or p>=5 or plots.count(p)>1):
+		plots=[0,1,2,3]
+	level = clampi(level,0,3)
 	color = clampi(color,0,4)
 	pet = clampi(pet,-1,2)
 	route = route and bool(built & 8)
 
 func save() -> void:
+	if not persist: return
 	var cfg := ConfigFile.new()
-	for key in ["bank","best","color","pet","owned","built","boost","sound","route"]:
+	for key in ["bank","level","best","color","pet","owned","built","plots","boost","sound","route"]:
 		cfg.set_value("pilot",key,get(key))
 	saved = cfg.save(FILE)==OK
 

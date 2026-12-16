@@ -13,7 +13,10 @@ var air := false
 var boost := 0
 var special := false
 var age := 0.0
-var lateral := 0.0
+var centers: Array[float] = []
+var drift := 0.0
+var takeoff := 0.0
+var carried := 0.0
 var jump_queue := 0.0
 var coyote := 0.0
 var gravity := 17.0
@@ -22,6 +25,10 @@ var cue := false
 
 func reset(actor: Node3D, flags: int, route: bool) -> void:
 	worlds=get_children()
+	if centers.is_empty():
+		for world in worlds: centers.append(world.position.x)
+	drift=0
+	carried=0
 	pilot=actor
 	boost=flags
 	special=route
@@ -42,7 +49,8 @@ func reset(actor: Node3D, flags: int, route: bool) -> void:
 	pilot.rotation=Vector3.ZERO
 
 func place(i: int) -> void:
-	var x := 0.0 if i<2 else sin(i*1.73)*minf(4.,1.8+i*.24)
+	var x := centers[i] if i<centers.size() else float([1,-9,-4,7,12,2,-10,-2,9][(i-6)%9])
+	if special: x = -x
 	worlds[i%6].arrange(i,x,special)
 
 func current() -> Node:
@@ -55,7 +63,12 @@ func step(dt: float, axis: float) -> void:
 	var here = current()
 	var next = worlds[(stage+1)%6]
 	vx=move_toward(vx,axis*8.5,dt*48.)
-	p.x=clampf(p.x+vx*dt,-11,11)
+	p.x+=vx*dt
+	# The launch tangent follows the authored bend. Steering remains additive.
+	if air and drift!=0.0:
+		var progress := smoothstep(0.,13.5,takeoff-p.z)
+		p.x+=drift*(progress-carried)
+		carried=progress
 	p.z-=speed*dt
 	distance=5-p.z
 	var depth: float=here.position.z-p.z
@@ -70,8 +83,12 @@ func step(dt: float, axis: float) -> void:
 		else:
 			air=true
 			vy=-2
+			drift=0
 	if jump_queue>0 and coyote>0:
-		vy=12.25+.32*(speed-10.)
+		takeoff=p.z
+		carried=0.
+		drift=next.position.x-here.position.x
+		vy=12.25+.21*(speed-10.)
 		air=true
 		coyote=0
 		jump_queue=0
@@ -111,7 +128,8 @@ func step(dt: float, axis: float) -> void:
 				return
 	pilot.position=p
 	pilot.rotation.z=lerpf(pilot.rotation.z,-vx*.027,dt*9)
-	pilot.rotation.y=lerp_angle(pilot.rotation.y,-vx*.065,dt*9)
+	var bend := -atan2(drift,17.) if air else -atan2(next.position.x-here.position.x,21.)*smoothstep(-1.,5.,depth)
+	pilot.rotation.y=lerp_angle(pilot.rotation.y,bend-vx*.065,dt*9)
 	pilot.animate("RunningJump" if air and vy>-6 else ("Swimming" if air else "Run"))
 	for world in [here,next]:
 		var got: int=world.harvest(p,4.6 if boost&2 else 1.48,age)

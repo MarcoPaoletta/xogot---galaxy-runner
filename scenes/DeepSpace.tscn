@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://snedcfmce5pq"]
+
+[ext_resource type="PackedScene" uid="uid://csedrbbi4ryfs" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Planet_2.gltf" id="1_e8r7u"]
+[ext_resource type="PackedScene" uid="uid://6g1fn5x6jga1" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Planet_4.gltf" id="2_o1xcq"]
+[ext_resource type="PackedScene" uid="uid://qammwaa04hcy" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Planet_5.gltf" id="3_cmfgt"]
+[ext_resource type="PackedScene" uid="uid://dx3frm3un52gd" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Planet_8.gltf" id="4_hlacr"]
+[ext_resource type="PackedScene" uid="uid://cjejvcbwad3k2" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Planet_9.gltf" id="5_p31ro"]
+[ext_resource type="PackedScene" uid="uid://cj88yjwwby7b3" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Planet_10.gltf" id="6_anfx2"]
+[ext_resource type="PackedScene" uid="uid://b45crhd00cvur" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Planet_11.gltf" id="7_oqa30"]
+[ext_resource type="PackedScene" uid="uid://55punx7a1kin" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Planet_7.gltf" id="8_xgsp3"]
+[ext_resource type="PackedScene" uid="uid://ciwxr0kfog0d0" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Planet_1.gltf" id="9_nk5di"]
+[ext_resource type="Shader" uid="uid://dpscrnokmqysv" path="res://art/singularity.gdshader" id="10_n3m8r"]
+[ext_resource type="Texture2D" uid="uid://d2c5f1yu0b3cv" path="res://art/Stargold.svg" id="11_os873"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_66loo"]
+render_priority = 0
+shader = ExtResource("10_n3m8r")
+shader_parameter/sun = false
+shader_parameter/tint = Color(1, 0.52156866, 0.19607843, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bekme"]
+render_priority = 0
+shader = ExtResource("10_n3m8r")
+shader_parameter/sun = true
+shader_parameter/tint = Color(1, 0.52156866, 0.19607843, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tecgd"]
+render_priority = 0
+shader = ExtResource("10_n3m8r")
+shader_parameter/sun = true
+shader_parameter/tint = Color(0.3019608, 0.7490196, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h2d2d"]
+render_priority = 0
+shader = ExtResource("10_n3m8r")
+shader_parameter/sun = true
+shader_parameter/tint = Color(0.93333334, 0.39607844, 1, 1)
+
+[node name="DeepSpace" type="Node3D" unique_id=603106270]
+
+[node name="Caldera" parent="." unique_id=1033861012 instance=ExtResource("1_e8r7u")]
+transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, -40, 34, -34)
+
+[node name="Opaline" parent="." unique_id=1733316796 instance=ExtResource("2_o1xcq")]
+transform = Transform3D(7.5478106, -0.21326578, 2.6429286, 0.941734, 7.6698074, -2.0705523, -2.4786468, 2.2646341, 7.261387, 52, 4, -18)
+
+[node name="Tethys" parent="." unique_id=470490880 instance=ExtResource("3_cmfgt")]
+transform = Transform3D(4.926251, 0.75914466, 3.340022, 1.257063, 5.0418043, -3, -3.1861959, 3.1628952, 3.9804835, 7, 18, -76)
+
+[node name="Isolde" parent="." unique_id=2038217383 instance=ExtResource("4_hlacr")]
+transform = Transform3D(7.548693, 4.317664, 6.736097, 2.7874484, 7.261551, -7.7781744, -7.4998245, 7.044689, 3.889087, 105, 42, 78)
+
+[node name="Haven" parent="." unique_id=1047274208 instance=ExtResource("5_p31ro")]
+transform = Transform3D(4.9834785, 6.043638, 4.4316344, 2.112622, 3.9732637, -7.794229, -7.190394, 5.356082, 0.78141695, -99, -12, 58)
+
+[node name="Borealis" parent="." unique_id=671838551 instance=ExtResource("6_anfx2")]
+transform = Transform3D(2.0168552, 4.394099, 1.274435, 0.7422626, 1.0600609, -4.829629, -4.5145698, 2.1373258, -0.22471732, -44, -34, 151)
+
+[node name="Oasis" parent="." unique_id=2104696511 instance=ExtResource("7_oqa30")]
+transform = Transform3D(1.8712051, 8.8033285, -3.4069654e-07, -2.6323767e-07, -2.9235503e-07, -9, -8.8033285, 1.8712051, 1.9670127e-07, 50, 10, 192)
+
+[node name="Tangerine" parent="." unique_id=815883356 instance=ExtResource("8_xgsp3")]
+transform = Transform3D(-0.30584157, 8.869306, -1.4972911, -1.7579988, -1.528205, -8.693333, -8.821332, -0.002949357, 1.784402, -93, 42, -120)
+
+[node name="Cove" parent="." unique_id=1192423055 instance=ExtResource("9_nk5di")]
+transform = Transform3D(-1.95937, 6.612706, -1.1970708, -2.9016318, -1.9571754, -6.0621777, -6.0614686, -1.2006558, 3.2889247, 100, -32, -115)
+
+[node name="Umbra" type="Sprite3D" parent="." unique_id=230002061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58, 27, 10)
+material_override = SubResource("ShaderMaterial_66loo")
+extra_cull_margin = 45.0
+pixel_size = 0.42
+texture = ExtResource("11_os873")
+
+[node name="Helios" type="Sprite3D" parent="." unique_id=2009602555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54, 41, 1)
+material_override = SubResource("ShaderMaterial_bekme")
+extra_cull_margin = 45.0
+pixel_size = 0.39
+texture = ExtResource("11_os873")
+
+[node name="Sirius" type="Sprite3D" parent="." unique_id=1780202559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 12, 199)
+material_override = SubResource("ShaderMaterial_tecgd")
+extra_cull_margin = 45.0
+pixel_size = 0.48
+texture = ExtResource("11_os873")
+
+[node name="Vega" type="Sprite3D" parent="." unique_id=1886413171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -125, -18, -21)
+material_override = SubResource("ShaderMaterial_h2d2d")
+extra_cull_margin = 45.0
+pixel_size = 0.32
+texture = ExtResource("11_os873")

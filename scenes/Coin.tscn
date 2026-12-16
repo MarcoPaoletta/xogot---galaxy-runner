@@ -1,43 +1,9 @@
 [gd_scene format=3 uid="uid://12b3tcq6eoqo"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i7s8r"]
-albedo_color = Color(1, 0.6156863, 0.07058824, 1)
-metallic = 0.35
-emission_enabled = true
-emission = Color(0.90588236, 0.39607844, 0.007843138, 1)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_owubc"]
-material = SubResource("StandardMaterial3D_i7s8r")
-top_radius = 0.39
-bottom_radius = 0.39
-height = 0.12
-radial_segments = 24
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kyq3r"]
-shading_mode = 0
-albedo_color = Color(1, 0.9529412, 0.59607846, 1)
-
-[sub_resource type="TorusMesh" id="TorusMesh_5twpi"]
-material = SubResource("StandardMaterial3D_kyq3r")
-inner_radius = 0.32
-outer_radius = 0.41
-rings = 24
-ring_segments = 8
-
-[sub_resource type="BoxMesh" id="BoxMesh_bedda"]
-material = SubResource("StandardMaterial3D_kyq3r")
-size = Vector3(0.28, 0.28, 0.15)
+[ext_resource type="Texture2D" uid="uid://d2c5f1yu0b3cv" path="res://art/Stargold.svg" id="1_owubc"]
 
 [node name="Coin" type="Node3D" unique_id=1231590908]
 
-[node name="Medal" type="MeshInstance3D" parent="." unique_id=978918015]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
-mesh = SubResource("CylinderMesh_owubc")
-
-[node name="Rim" type="MeshInstance3D" parent="." unique_id=420951228]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
-mesh = SubResource("TorusMesh_5twpi")
-
-[node name="Star" type="MeshInstance3D" parent="." unique_id=1458464170]
-transform = Transform3D(0.70710677, -0.70710677, 0, 0.70710677, 0.70710677, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("BoxMesh_bedda")
+[node name="Stargold" type="Sprite3D" parent="." unique_id=702687592]
+pixel_size = 0.0068
+texture = ExtResource("1_owubc")

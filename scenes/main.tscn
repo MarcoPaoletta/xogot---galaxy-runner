@@ -1,26 +1,47 @@
 [gd_scene format=3 uid="uid://s1mjfgubtq85"]
 
 [ext_resource type="Script" uid="uid://dsgjtluk7oc85" path="res://scripts/main.gd" id="1_choun"]
-[ext_resource type="PackedScene" uid="uid://c55sbvieixx7y" path="res://scenes/Cosmos.tscn" id="1_tipki"]
 [ext_resource type="PackedScene" uid="uid://bolrlitw50cti" path="res://scenes/Planet.tscn" id="2_85g3d"]
 [ext_resource type="Script" uid="uid://dt5p8cltevck2" path="res://scripts/Track.gd" id="2_choun"]
+[ext_resource type="Shader" uid="uid://cbu4duc6qtf4g" path="res://art/sky.gdshader" id="2_trceg"]
+[ext_resource type="Texture2D" uid="uid://bif0nui257l24" path="res://art/nebula.jpg" id="3_a8y0u"]
 [ext_resource type="PackedScene" uid="uid://baoyen7yjfr4w" path="res://scenes/Harbor.tscn" id="3_choun"]
 [ext_resource type="PackedScene" uid="uid://b20a7iqpkvtjw" path="res://scenes/Runner.tscn" id="4_ya4ey"]
 [ext_resource type="PackedScene" uid="uid://dwlgtnlecbsmd" path="res://scenes/Companion.tscn" id="5_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://0610cqn4nst" path="res://scenes/Overlay.tscn" id="6_trceg"]
 [ext_resource type="PackedScene" uid="uid://i8vmf45k7tw1" path="res://scenes/Shop.tscn" id="7_a8y0u"]
 [ext_resource type="AudioStream" uid="uid://cf0k2ldlpcl7i" path="res://audio/orbit.wav" id="8_jkv2x"]
+[ext_resource type="PackedScene" uid="uid://55punx7a1kin" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Planet_7.gltf" id="10_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://cf0b3smqqv86b" path="res://assets/Ultimate Space Kit - March 2023/Vehicles/GLTF/Spaceship_FinnTheFrog.gltf" id="11_eb6dy"]
+[ext_resource type="PackedScene" uid="uid://snedcfmce5pq" path="res://scenes/DeepSpace.tscn" id="14_a8y0u"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jkv2x"]
+shader = ExtResource("2_trceg")
+shader_parameter/stars = ExtResource("3_a8y0u")
+
+[sub_resource type="Sky" id="Sky_jbj1t"]
+sky_material = SubResource("ShaderMaterial_jkv2x")
+radiance_size = 2
 
 [sub_resource type="Environment" id="Environment_jbj1t"]
-background_mode = 3
+background_mode = 2
 background_canvas_max_layer = -1
+sky = SubResource("Sky_jbj1t")
 ambient_light_source = 2
-ambient_light_color = Color(0.8, 0.7294118, 1, 1)
-ambient_light_energy = 0.57
+ambient_light_color = Color(0.6156863, 0.61960787, 0.91764706, 1)
+ambient_light_energy = 0.46
 tonemap_mode = 2
-tonemap_exposure = 0.93
+tonemap_exposure = 0.89
+glow_enabled = true
+glow_intensity = 0.38
+glow_hdr_threshold = 1.05
+fog_enabled = true
+fog_light_color = Color(0.4, 0.22745098, 0.67058825, 1)
+fog_density = 0.003
+fog_sky_affect = 0.0
 adjustment_enabled = true
-adjustment_saturation = 1.12
+adjustment_contrast = 1.04
+adjustment_saturation = 1.04
 
 [node name="main" type="Node3D" unique_id=1359704202]
 script = ExtResource("1_choun")
@@ -28,22 +49,18 @@ script = ExtResource("1_choun")
 [node name="Environment" type="WorldEnvironment" parent="." unique_id=1166999558]
 environment = SubResource("Environment_jbj1t")
 
-[node name="Stars" type="CanvasLayer" parent="." unique_id=1814071754]
-layer = -5
-
-[node name="Cosmos" parent="Stars" unique_id=385559242 instance=ExtResource("1_tipki")]
-
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=108608070]
-transform = Transform3D(0.7880108, 0.41195798, -0.45752564, 0, 0.7431448, 0.6691306, 0.6156615, -0.5272821, 0.5856061, 0, 0, 0)
-light_color = Color(1, 0.84, 0.73, 1)
-light_energy = 1.05
+transform = Transform3D(0.57357645, 0.43408445, -0.69468033, 0, 0.8480481, 0.52991927, 0.81915206, -0.3039492, 0.48642042, 0, 0, 0)
+light_color = Color(1, 0.79, 0.58, 1)
+light_energy = 0.88
+light_angular_distance = 2.4
 shadow_enabled = true
 directional_shadow_max_distance = 42.0
 
 [node name="Edge" type="DirectionalLight3D" parent="." unique_id=418627840]
-transform = Transform3D(-0.9396926, 0.10569006, 0.32528055, 0, 0.95105654, -0.309017, -0.3420202, -0.29038098, -0.89370084, 0, 0, 0)
-light_color = Color(0.55, 0.72, 1, 1)
-light_energy = 0.52
+transform = Transform3D(-0.6946583, -0.22228827, 0.68413293, 0, 0.95105654, 0.309017, -0.7193399, 0.21466123, -0.6606593, 0, 0, 0)
+light_color = Color(0.38, 0.68, 1, 1)
+light_energy = 0.78
 
 [node name="Track" type="Node3D" parent="." unique_id=425610726]
 script = ExtResource("2_choun")
@@ -51,22 +68,26 @@ script = ExtResource("2_choun")
 [node name="World0" parent="Track" unique_id=1420376947 instance=ExtResource("2_85g3d")]
 
 [node name="World1" parent="Track" unique_id=750888847 instance=ExtResource("2_85g3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -21)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, 0, -21)
+preview_biome = 1
 
 [node name="World2" parent="Track" unique_id=1344687974 instance=ExtResource("2_85g3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -42)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -42)
+preview_biome = 2
 
 [node name="World3" parent="Track" unique_id=1744595570 instance=ExtResource("2_85g3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -63)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -63)
+preview_biome = 3
 
 [node name="World4" parent="Track" unique_id=2132246712 instance=ExtResource("2_85g3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -84)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -84)
+preview_biome = 4
 
 [node name="World5" parent="Track" unique_id=75715602 instance=ExtResource("2_85g3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -105)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -105)
 
 [node name="Harbor" parent="." unique_id=1962468399 instance=ExtResource("3_choun")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 75)
 
 [node name="Runner" parent="." unique_id=218717968 instance=ExtResource("4_ya4ey")]
 
@@ -78,7 +99,7 @@ visible = false
 transform = Transform3D(1, 0, 0, 0, 0.94551855, 0.32556814, 0, -0.32556814, 0.94551855, 0, 4.5, 8)
 current = true
 fov = 61.0
-far = 210.0
+far = 520.0
 
 [node name="Interface" type="CanvasLayer" parent="." unique_id=1344825408]
 layer = 5
@@ -97,3 +118,16 @@ volume_db = -10.0
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=95608006]
 stream = ExtResource("8_jkv2x")
 volume_db = -16.0
+
+[node name="Saturn" parent="." unique_id=815883356 instance=ExtResource("10_ya4ey")]
+transform = Transform3D(3.3890066, 2.2330706, 1.4205742, -1.9499413, 3.667306, -1.112922, -1.7895147, 0.23294497, 3.9029956, -26, 8, -53)
+
+[node name="Shuttle" parent="." unique_id=1572089230 instance=ExtResource("11_eb6dy")]
+transform = Transform3D(0.589189, -0.14690132, -0.28315425, 0.16208768, 0.65009815, 0, 0.27474335, -0.06850121, 0.6072262, 17, 6, -35)
+
+[node name="Lavender" type="DirectionalLight3D" parent="." unique_id=749826755]
+transform = Transform3D(-0.81915206, 0.3686878, 0.43938506, 0, 0.76604444, -0.6427876, -0.57357645, -0.52654076, -0.62750685, 0, 0, 0)
+light_color = Color(0.79, 0.32, 0.96, 1)
+light_energy = 0.42
+
+[node name="DeepSpace" parent="." unique_id=603106270 instance=ExtResource("14_a8y0u")]

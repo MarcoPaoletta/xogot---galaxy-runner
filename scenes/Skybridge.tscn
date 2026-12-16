@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://boco5l4dnowda"]
+
+[ext_resource type="PackedScene" uid="uid://bqkp7powyqprp" path="res://assets/Stylized Nature MegaKit[Standard]/glTF/RockPath_Square_Wide.gltf" id="1_88buo"]
+[ext_resource type="PackedScene" uid="uid://ct5oamtp8uxum" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/MetalSupport.gltf" id="2_8shfc"]
+
+[node name="Skybridge" type="Node3D" unique_id=618422763]
+
+[node name="Paver0" parent="." unique_id=1503005090 instance=ExtResource("1_88buo")]
+transform = Transform3D(1.93, 0, 0, 0, 1.38, 0, 0, 0, 1.09, 0, -0.145, -6.51)
+
+[node name="Paver1" parent="." unique_id=191160228 instance=ExtResource("1_88buo")]
+transform = Transform3D(-1.93, 0, -9.529083e-08, 0, 1.38, 0, 1.6872596e-07, 0, -1.09, 0, -0.136, -4.65)
+
+[node name="Paver2" parent="." unique_id=497946210 instance=ExtResource("1_88buo")]
+transform = Transform3D(1.93, 0, 0, 0, 1.38, 0, 0, 0, 1.09, 0, -0.145, -2.79)
+
+[node name="Paver3" parent="." unique_id=356611368 instance=ExtResource("1_88buo")]
+transform = Transform3D(-1.93, 0, -9.529083e-08, 0, 1.38, 0, 1.6872596e-07, 0, -1.09, 0, -0.136, -0.93)
+
+[node name="Paver4" parent="." unique_id=346190012 instance=ExtResource("1_88buo")]
+transform = Transform3D(1.93, 0, 0, 0, 1.38, 0, 0, 0, 1.09, 0, -0.145, 0.93)
+
+[node name="Paver5" parent="." unique_id=767659087 instance=ExtResource("1_88buo")]
+transform = Transform3D(-1.93, 0, -9.529083e-08, 0, 1.38, 0, 1.6872596e-07, 0, -1.09, 0, -0.136, 2.79)
+
+[node name="Paver6" parent="." unique_id=517997605 instance=ExtResource("1_88buo")]
+transform = Transform3D(1.93, 0, 0, 0, 1.38, 0, 0, 0, 1.09, 0, -0.145, 4.65)
+
+[node name="Paver7" parent="." unique_id=956620769 instance=ExtResource("1_88buo")]
+transform = Transform3D(-1.93, 0, -9.529083e-08, 0, 1.38, 0, 1.6872596e-07, 0, -1.09, 0, -0.136, 6.51)
+
+[node name="West0" parent="." unique_id=196040773 instance=ExtResource("2_8shfc")]
+transform = Transform3D(1.65, 0, 0, 0, 0.76, 0, 0, 0, 0.82, -1.9, -0.08, -4.87)
+
+[node name="West1" parent="." unique_id=126833793 instance=ExtResource("2_8shfc")]
+transform = Transform3D(1.65, 0, 0, 0, 0.76, 0, 0, 0, 0.82, -1.9, -0.08, 0)
+
+[node name="West2" parent="." unique_id=1804377852 instance=ExtResource("2_8shfc")]
+transform = Transform3D(1.65, 0, 0, 0, 0.76, 0, 0, 0, 0.82, -1.9, -0.08, 4.87)
+
+[node name="East0" parent="." unique_id=1447384254 instance=ExtResource("2_8shfc")]
+transform = Transform3D(1.65, 0, 0, 0, 0.76, 0, 0, 0, 0.82, 1.9, -0.08, -4.87)
+
+[node name="East1" parent="." unique_id=920457624 instance=ExtResource("2_8shfc")]
+transform = Transform3D(1.65, 0, 0, 0, 0.76, 0, 0, 0, 0.82, 1.9, -0.08, 0)
+
+[node name="East2" parent="." unique_id=2120352302 instance=ExtResource("2_8shfc")]
+transform = Transform3D(1.65, 0, 0, 0, 0.76, 0, 0, 0, 0.82, 1.9, -0.08, 4.87)

@@ -5,40 +5,34 @@
 [ext_resource type="PackedScene" uid="uid://d3tyc48xkdqxy" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Rock_1.gltf" id="2_r4egh"]
 [ext_resource type="PackedScene" uid="uid://tvhnbga16ytn" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Rock_Large_1.gltf" id="3_70m5o"]
 [ext_resource type="PackedScene" uid="uid://517d6j3lw7h" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Tree_Swirl_1.gltf" id="4_vjyt0"]
+[ext_resource type="PackedScene" uid="uid://byiu4j5grabmi" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Tree_Floating_1.gltf" id="5_65kwy"]
 [ext_resource type="PackedScene" uid="uid://dkjqfbugaw66h" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Tree_Blob_1.gltf" id="5_wrfv1"]
 [ext_resource type="PackedScene" uid="uid://cq1a7mguoj45p" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Tree_Lava_1.gltf" id="6_p2gyi"]
 [ext_resource type="PackedScene" uid="uid://dkva6whpxtk3w" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Tree_Spikes_1.gltf" id="7_83utv"]
-[ext_resource type="PackedScene" uid="uid://bwao5w2ph7x35" path="res://assets/Stylized Nature MegaKit[Standard]/glTF/Pine_2.gltf" id="8_65kwy"]
+[ext_resource type="PackedScene" uid="uid://dv1unf8h6jp2p" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Tree_Blob_3.gltf" id="7_pjnim"]
 [ext_resource type="PackedScene" uid="uid://12b3tcq6eoqo" path="res://scenes/Coin.tscn" id="9_pjnim"]
+[ext_resource type="PackedScene" uid="uid://4nf72hpjvcui" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Tree_Spiral_1.gltf" id="9_ympqe"]
+[ext_resource type="PackedScene" uid="uid://dinepyld1tu1j" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Tree_Light_1.gltf" id="11_jghbx"]
+[ext_resource type="PackedScene" uid="uid://bwx3cba5hb25s" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Planet_6.gltf" id="14_xq6y8"]
+[ext_resource type="PackedScene" uid="uid://3ukhidwt7l24" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Bush_1.gltf" id="15_clk01"]
+[ext_resource type="PackedScene" uid="uid://36x3qp0xmfy" path="res://assets/Ultimate Space Kit - March 2023/Environment/GLTF/Grass_1.gltf" id="16_jhyeq"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ympqe"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_65kwy"]
+albedo_color = Color(1, 0.4627451, 0.6156863, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pjnim"]
+albedo_color = Color(0.972549, 0.4745098, 0.32941177, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_65kwy"]
 render_priority = 0
 shader = ExtResource("1_pj0y4")
-shader_parameter/soil = Color(0.55, 0.28, 0.85, 1)
+shader_parameter/soil = Color(0.58431375, 0.3372549, 0.827451, 1)
 
-[sub_resource type="SphereMesh" id="SphereMesh_jghbx"]
-material = SubResource("ShaderMaterial_ympqe")
-radius = 9.0
-height = 18.0
-radial_segments = 56
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xq6y8"]
-shading_mode = 0
-albedo_color = Color(0.44705883, 1, 1, 1)
-
-[sub_resource type="TorusMesh" id="TorusMesh_clk01"]
-material = SubResource("StandardMaterial3D_xq6y8")
-inner_radius = 1.18
-outer_radius = 1.3
-rings = 36
-ring_segments = 8
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ympqe"]
+albedo_color = Color(0.3254902, 0.43529412, 0.91764706, 1)
 
 [node name="Planet" type="Node3D" unique_id=1420376947]
 script = ExtResource("1_r4egh")
-
-[node name="Crust" type="MeshInstance3D" parent="." unique_id=1437070572]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -9, 0)
-mesh = SubResource("SphereMesh_jghbx")
 
 [node name="Stone0" parent="." unique_id=1190291268 instance=ExtResource("2_r4egh")]
 transform = Transform3D(0.13642243, -0.08359977, 0, 0.078047104, 0.1273613, -0.05733887, 0.029959477, 0.04888942, 0.14937286, -4.5, -1.8062527, 3)
@@ -78,6 +72,18 @@ transform = Transform3D(0.23700194, 0.30792326, 0.19951832, -0.25220284, 0.30923
 [node name="Flora3" parent="Biome0" unique_id=1438637407 instance=ExtResource("4_vjyt0")]
 transform = Transform3D(0.14147478, -0.26644972, 0.255289, 0.23158458, 0.27697206, 0.16074233, -0.28729165, 0.09205469, 0.255289, -5.7, -3.4182458, -4)
 
+[node name="Sapling0" parent="Biome0" unique_id=1120724562 instance=ExtResource("5_65kwy")]
+transform = Transform3D(0.44095227, -0.12545416, -0.19955535, 0.19656287, 0.42933056, 0.16443332, 0.13009274, -0.22346483, 0.42794782, -4.1, -1.7949337, -3.2)
+
+[node name="Tree_Floating_1" parent="Biome0/Sapling0" index="0" unique_id=1124171857]
+material_override = SubResource("StandardMaterial3D_65kwy")
+
+[node name="Sapling2" parent="Biome0" unique_id=1433417156 instance=ExtResource("5_65kwy")]
+transform = Transform3D(0.38309547, 0.25182438, 0.19955535, -0.19656287, 0.42933056, -0.16443332, -0.25416705, 0.047536954, 0.42794782, 4.1, -1.7949337, 3.2)
+
+[node name="Tree_Floating_1" parent="Biome0/Sapling2" index="0" unique_id=1124171857]
+material_override = SubResource("StandardMaterial3D_65kwy")
+
 [node name="Biome1" type="Node3D" parent="." unique_id=1451650965]
 visible = false
 
@@ -92,6 +98,12 @@ transform = Transform3D(0.31448334, 0.40859047, 0.26474544, -0.33465376, 0.41032
 
 [node name="Flora3" parent="Biome1" unique_id=1162451647 instance=ExtResource("5_wrfv1")]
 transform = Transform3D(0.18772615, -0.35355827, 0.33874884, 0.3072949, 0.36752057, 0.21329269, -0.3812139, 0.12214948, 0.33874884, -5.7, -3.4182458, -4)
+
+[node name="Sapling0" parent="Biome1" unique_id=1899819101 instance=ExtResource("7_pjnim")]
+transform = Transform3D(0.44095227, -0.12545416, -0.19955535, 0.19656287, 0.42933056, 0.16443332, 0.13009274, -0.22346483, 0.42794782, -4.1, -1.7949337, -3.2)
+
+[node name="Sapling2" parent="Biome1" unique_id=1063150750 instance=ExtResource("7_pjnim")]
+transform = Transform3D(0.38309547, 0.25182438, 0.19955535, -0.19656287, 0.42933056, -0.16443332, -0.25416705, 0.047536954, 0.42794782, 4.1, -1.7949337, 3.2)
 
 [node name="Biome2" type="Node3D" parent="." unique_id=1171600722]
 visible = false
@@ -108,34 +120,70 @@ transform = Transform3D(0.5241389, 0.68098414, 0.44124246, -0.5577563, 0.6838768
 [node name="Flora3" parent="Biome2" unique_id=619177737 instance=ExtResource("6_p2gyi")]
 transform = Transform3D(0.31287694, -0.5892638, 0.5645814, 0.5121582, 0.61253434, 0.35548782, -0.63535655, 0.20358248, 0.5645814, -5.7, -3.4182458, -4)
 
+[node name="Sapling0" parent="Biome2" unique_id=435125878 instance=ExtResource("9_ympqe")]
+transform = Transform3D(0.44095227, -0.12545416, -0.19955535, 0.19656287, 0.42933056, 0.16443332, 0.13009274, -0.22346483, 0.42794782, -4.1, -1.7949337, -3.2)
+
+[node name="Sapling2" parent="Biome2" unique_id=116189780 instance=ExtResource("9_ympqe")]
+transform = Transform3D(0.38309547, 0.25182438, 0.19955535, -0.19656287, 0.42933056, -0.16443332, -0.25416705, 0.047536954, 0.42794782, 4.1, -1.7949337, 3.2)
+
 [node name="Biome3" type="Node3D" parent="." unique_id=711970401]
 visible = false
 
 [node name="Flora0" parent="Biome3" unique_id=116262729 instance=ExtResource("7_83utv")]
 transform = Transform3D(0.6307471, -0.44165385, 0, 0.43621638, 0.62298155, -0.12045454, 0.06908989, 0.09867059, 0.76052004, -5, -1.7885609, 1.5)
 
+[node name="Tree_Spikes_1" parent="Biome3/Flora0" index="0" unique_id=1369662859]
+material_override = SubResource("StandardMaterial3D_pjnim")
+
 [node name="Flora1" parent="Biome3" unique_id=1165873340 instance=ExtResource("7_83utv")]
 transform = Transform3D(0.5823793, 0.3612504, 0.17934082, -0.39744246, 0.5676067, 0.14728466, -0.068588965, -0.22170126, 0.6693091, 5, -1.9088974, -2)
+
+[node name="Tree_Spikes_1" parent="Biome3/Flora1" index="0" unique_id=1369662859]
+material_override = SubResource("StandardMaterial3D_pjnim")
 
 [node name="Flora2" parent="Biome3" unique_id=1073201215 instance=ExtResource("7_83utv")]
 transform = Transform3D(0.35094517, 0.45596328, 0.29544058, -0.37345418, 0.4579001, -0.26307726, -0.39461327, -0.027841438, 0.5117181, 5.6, -3.32, 4)
 
+[node name="Tree_Spikes_1" parent="Biome3/Flora2" index="0" unique_id=1369662859]
+material_override = SubResource("StandardMaterial3D_pjnim")
+
 [node name="Flora3" parent="Biome3" unique_id=1522623877 instance=ExtResource("7_83utv")]
 transform = Transform3D(0.2094915, -0.39455053, 0.37802407, 0.3429233, 0.4101317, 0.23802228, -0.42541265, 0.13631175, 0.37802407, -5.7, -3.4182458, -4)
+
+[node name="Tree_Spikes_1" parent="Biome3/Flora3" index="0" unique_id=1369662859]
+material_override = SubResource("StandardMaterial3D_pjnim")
+
+[node name="Sapling0" parent="Biome3" unique_id=1502005839 instance=ExtResource("11_jghbx")]
+transform = Transform3D(0.44095227, -0.12545416, -0.19955535, 0.19656287, 0.42933056, 0.16443332, 0.13009274, -0.22346483, 0.42794782, -4.1, -1.7949337, -3.2)
+
+[node name="Sapling2" parent="Biome3" unique_id=1286545387 instance=ExtResource("11_jghbx")]
+transform = Transform3D(0.38309547, 0.25182438, 0.19955535, -0.19656287, 0.42933056, -0.16443332, -0.25416705, 0.047536954, 0.42794782, 4.1, -1.7949337, 3.2)
 
 [node name="Biome4" type="Node3D" parent="." unique_id=1310034229]
 visible = false
 
-[node name="Flora0" parent="Biome4" unique_id=632702637 instance=ExtResource("8_65kwy")]
+[node name="Sapling0" parent="Biome4" unique_id=319713860 instance=ExtResource("7_83utv")]
+transform = Transform3D(0.44095227, -0.12545416, -0.19955535, 0.19656287, 0.42933056, 0.16443332, 0.13009274, -0.22346483, 0.42794782, -4.1, -1.7949337, -3.2)
+
+[node name="Tree_Spikes_1" parent="Biome4/Sapling0" index="0" unique_id=1369662859]
+material_override = SubResource("StandardMaterial3D_pjnim")
+
+[node name="Sapling2" parent="Biome4" unique_id=1007364592 instance=ExtResource("7_83utv")]
+transform = Transform3D(0.38309547, 0.25182438, 0.19955535, -0.19656287, 0.42933056, -0.16443332, -0.25416705, 0.047536954, 0.42794782, 4.1, -1.7949337, 3.2)
+
+[node name="Tree_Spikes_1" parent="Biome4/Sapling2" index="0" unique_id=1369662859]
+material_override = SubResource("StandardMaterial3D_pjnim")
+
+[node name="Flora0" parent="Biome4" unique_id=598657888 instance=ExtResource("4_vjyt0")]
 transform = Transform3D(0.45053363, -0.31546706, 0, 0.31158313, 0.44498682, -0.08603896, 0.049349923, 0.070479, 0.5432286, -5, -1.7885609, 1.5)
 
-[node name="Flora1" parent="Biome4" unique_id=673555153 instance=ExtResource("8_65kwy")]
+[node name="Flora1" parent="Biome4" unique_id=588243674 instance=ExtResource("4_vjyt0")]
 transform = Transform3D(0.41598517, 0.258036, 0.12810059, -0.28388745, 0.40543333, 0.105203316, -0.048992116, -0.15835804, 0.4780779, 5, -1.9088974, -2)
 
-[node name="Flora2" parent="Biome4" unique_id=1545557496 instance=ExtResource("8_65kwy")]
+[node name="Flora2" parent="Biome4" unique_id=105856785 instance=ExtResource("4_vjyt0")]
 transform = Transform3D(0.25067514, 0.3256881, 0.211029, -0.26675302, 0.32707152, -0.18791233, -0.28186664, -0.019886741, 0.36551294, 5.6, -3.32, 4)
 
-[node name="Flora3" parent="Biome4" unique_id=843393681 instance=ExtResource("8_65kwy")]
+[node name="Flora3" parent="Biome4" unique_id=758429737 instance=ExtResource("4_vjyt0")]
 transform = Transform3D(0.14963679, -0.28182182, 0.2700172, 0.24494523, 0.2929512, 0.17001592, -0.30386618, 0.097365536, 0.2700172, -5.7, -3.4182458, -4)
 
 [node name="Gold0" parent="." unique_id=1231590908 instance=ExtResource("9_pjnim")]
@@ -153,6 +201,65 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7749644, -2)
 [node name="Gold4" parent="." unique_id=88742721 instance=ExtResource("9_pjnim")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.062257748, -4)
 
-[node name="Launch" type="MeshInstance3D" parent="." unique_id=1942963488]
-transform = Transform3D(1, 0, 0, 0, 0.8290376, 0.5591929, 0, -0.5591929, 0.8290376, 0, -1.56, -5.1)
-mesh = SubResource("TorusMesh_clk01")
+[node name="Terrain" parent="." unique_id=160681873 instance=ExtResource("14_xq6y8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -9, 0)
+
+[node name="Planet_6" parent="Terrain" index="0" unique_id=1025363156]
+material_override = SubResource("ShaderMaterial_65kwy")
+extra_cull_margin = 14.0
+
+[node name="Tuft0" parent="." unique_id=1651682543 instance=ExtResource("15_clk01")]
+transform = Transform3D(0.30164528, 0.1068182, 0, -0.095678315, 0.27018723, 0.14228326, 0.04749513, -0.1341221, 0.28662777, 3.25, -1.9231476, -4.4)
+
+[node name="Bush_1" parent="Tuft0" index="0" unique_id=903248002]
+material_override = SubResource("StandardMaterial3D_ympqe")
+
+[node name="Tuft1" parent="." unique_id=538586506 instance=ExtResource("16_jhyeq")]
+transform = Transform3D(0.4438459, -0.18275885, 0, 0.17142963, 0.4163319, 0.16637197, -0.06334573, -0.15384066, 0.45024478, -3.73, -1.609256, -3.38)
+
+[node name="Tuft2" parent="." unique_id=1245906457 instance=ExtResource("16_jhyeq")]
+transform = Transform3D(0.4341027, 0.20482875, 0, -0.19860531, 0.4209131, 0.117422655, 0.050107367, -0.10619477, 0.46541584, 4.21, -1.4735337, -2.36)
+
+[node name="Tuft3" parent="." unique_id=523176264 instance=ExtResource("15_clk01")]
+transform = Transform3D(0.30164528, -0.1068182, 0, 0.10576824, 0.2986803, 0.044756606, -0.014940063, -0.042189434, 0.3168546, -3.25, -0.78495926, -1.34)
+
+[node name="Bush_1" parent="Tuft3" index="0" unique_id=903248002]
+material_override = SubResource("StandardMaterial3D_ympqe")
+
+[node name="Tuft4" parent="." unique_id=1163074574 instance=ExtResource("16_jhyeq")]
+transform = Transform3D(0.4438459, 0.18275885, 0, -0.18265624, 0.44359672, 0.016081944, 0.0061231614, -0.014870635, 0.47973052, 3.73, -0.88558185, -0.32)
+
+[node name="Tuft5" parent="." unique_id=271223553 instance=ExtResource("16_jhyeq")]
+transform = Transform3D(0.4341027, -0.20482875, 0, 0.20427868, 0.4329369, -0.03515433, 0.015001287, 0.031792898, 0.47871092, -4.21, -1.1462445, 0.7)
+
+[node name="Tuft6" parent="." unique_id=1388522172 instance=ExtResource("15_clk01")]
+transform = Transform3D(0.30164528, 0.1068182, 0, -0.105090156, 0.29676545, -0.0573266, -0.019136013, 0.05403843, 0.3148232, 3.25, -0.85543364, 1.72)
+
+[node name="Bush_1" parent="Tuft6" index="0" unique_id=903248002]
+material_override = SubResource("StandardMaterial3D_ympqe")
+
+[node name="Tuft7" parent="." unique_id=1709342419 instance=ExtResource("16_jhyeq")]
+transform = Transform3D(0.4438459, -0.18275885, 0, 0.17528707, 0.42569998, -0.13584535, 0.05172279, 0.12561333, 0.46037596, -3.73, -1.3512242, 2.74)
+
+[node name="Tuft8" parent="." unique_id=1822269627 instance=ExtResource("16_jhyeq")]
+transform = Transform3D(0.4341027, 0.20482875, 0, -0.18915491, 0.40088445, -0.18415232, -0.07858269, 0.16654381, 0.44326958, 4.21, -2.0601285, 3.76)
+
+[node name="Tuft9" parent="." unique_id=805030251 instance=ExtResource("15_clk01")]
+transform = Transform3D(0.30164528, -0.1068182, 0, 0.093713075, 0.26463753, -0.15357351, 0.051263895, 0.14476477, 0.28074038, -3.25, -2.1715147, 4.78)
+
+[node name="Bush_1" parent="Tuft9" index="0" unique_id=903248002]
+material_override = SubResource("StandardMaterial3D_ympqe")
+
+[editable path="Biome0/Sapling0"]
+[editable path="Biome0/Sapling2"]
+[editable path="Biome3/Flora0"]
+[editable path="Biome3/Flora1"]
+[editable path="Biome3/Flora2"]
+[editable path="Biome3/Flora3"]
+[editable path="Biome4/Sapling0"]
+[editable path="Biome4/Sapling2"]
+[editable path="Terrain"]
+[editable path="Tuft0"]
+[editable path="Tuft3"]
+[editable path="Tuft6"]
+[editable path="Tuft9"]
